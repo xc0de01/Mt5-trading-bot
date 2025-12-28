@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MT5 Bot Configuration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1>MT5 Bot Configuration</h1>
+    <form method="POST">
+        <h2>MT5 Account Details</h2>
+        <label for="mt5_login">Login:</label>
+        <input type="number" id="mt5_login" name="mt5_login" value="{{ mt5_account.login }}" required><br>
+
+        <label for="mt5_password">Password:</label>
+        <input type="password" id="mt5_password" name="mt5_password" value="{{ mt5_account.password }}" required><br>
+
+        <label for="mt5_server">Server:</label>
+        <input type="text" id="mt5_server" name="mt5_server" value="{{ mt5_account.server }}" required><br>
+
+        <h2>Bot Settings</h2>
+        <label for="symbols">Symbols (comma-separated):</label>
+        <input type="text" id="symbols" name="symbols" value="{{ bot_settings.symbols | join(',') }}" required><br>
+
+        <label for="timeframe">Timeframe:</label>
+        <select id="timeframe" name="timeframe">
+            <option value="M1" {% if bot_settings.timeframe == "M1" %}selected{% endif %}>M1</option>
+            <option value="M5" {% if bot_settings.timeframe == "M5" %}selected{% endif %}>M5</option>
+            <option value="H1" {% if bot_settings.timeframe == "H1" %}selected{% endif %}>H1</option>
+            <option value="D1" {% if bot_settings.timeframe == "D1" %}selected{% endif %}>D1</option>
+        </select><br>
+
+        <label for="risk_percent">Risk Percent:</label>
+        <input type="number" step="0.1" id="risk_percent" name="risk_percent" value="{{ bot_settings.risk_percent }}" required><br>
+
+        <label for="stop_loss_pips">Stop Loss (Pips):</label>
+        <input type="number" id="stop_loss_pips" name="stop_loss_pips" value="{{ bot_settings.stop_loss_pips }}" required><br>
+
+        <label for="take_profit_pips">Take Profit (Pips):</label>
+        <input type="number" id="take_profit_pips" name="take_profit_pips" value="{{ bot_settings.take_profit_pips }}" required><br>
+
+        <label for="log_level">Log Level:</label>
+        <select id="log_level" name="log_level">
+            <option value="DEBUG" {% if bot_settings.log_level == "DEBUG" %}selected{% endif %}>DEBUG</option>
+            <option value="INFO" {% if bot_settings.log_level == "INFO" %}selected{% endif %}>INFO</option>
+            <option value="WARNING" {% if bot_settings.log_level == "WARNING" %}selected{% endif %}>WARNING</option>
+            <option value="ERROR" {% if bot_settings.log_level == "ERROR" %}selected{% endif %}>ERROR</option>
+        </select><br>
+
+        <button type="submit">Save Configuration</button>
+    </form>
+</body>
+</html>

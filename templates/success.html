@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuration Saved</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1>Configuration Saved Successfully!</h1>
+    <h2>MT5 Account Details</h2>
+    <p><strong>Login:</strong> {{ mt5_account.login }}</p>
+    <p><strong>Server:</strong> {{ mt5_account.server }}</p>
+
+    <h2>Bot Settings</h2>
+    <p><strong>Symbols:</strong> {{ bot_settings.symbols | join(', ') }}</p>
+    <p><strong>Timeframe:</strong> {{ bot_settings.timeframe }}</p>
+    <p><strong>Risk Percent:</strong> {{ bot_settings.risk_percent }}%</p>
+    <p><strong>Stop Loss:</strong> {{ bot_settings.stop_loss_pips }} pips</p>
+    <p><strong>Take Profit:</strong> {{ bot_settings.take_profit_pips }} pips</p>
+    <p><strong>Log Level:</strong> {{ bot_settings.log_level }}</p>
+
+    <a href="/">Edit Configuration</a>
+</body>
+</html>

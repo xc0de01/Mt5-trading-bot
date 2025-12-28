@@ -1,0 +1,25 @@
+{
+    "mt5_account": {
+        "login": 2594345,
+        "password": "rL5c30!7",
+        "server": "DooTechnology-Demo"
+    },
+    "bot_settings": {
+        "symbols": [
+            "EURUSD",
+            "GBPUSD"
+        ],
+        "timeframe": "H1",
+        "risk_percent": 1.0,
+        "stop_loss_pips": 20,
+        "take_profit_pips": 40,
+        "log_level": "INFO"
+    },
+    "lstm_settings": {
+        "input_size": 4,
+        "hidden_size": 50,
+        "num_layers": 2,
+        "output_size": 1,
+        "dropout": 0.2
+    }
+}
